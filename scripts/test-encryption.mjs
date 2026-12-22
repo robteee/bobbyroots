@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {webcrypto} from 'node:crypto';
+import {join} from 'node:path';
+const [source,passwordFile]=process.argv.slice(2);
+if(!source||!passwordFile)throw Error('Usage: node scripts/test-encryption.mjs original/dist private-password-file');
+const p=JSON.parse(readFileSync('dist/archive.json','utf8'));
+const b=s=>Buffer.from(s,'base64'), enc=new TextEncoder(), subtle=webcrypto.subtle;
+const pw=readFileSync(passwordFile,'utf8').trim();
+async function derive(password){return subtle.deriveKey({name:'PBKDF2',salt:b(p.salt),iterations:p.iterations,hash:'SHA-256'},await subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+const params={name:'AES-GCM',iv:b(p.iv),additionalData:enc.encode('bobbyroots/archive/v1')};
+const key=await derive(pw), ciphertext=b(p.ciphertext);
+const files=JSON.parse(new TextDecoder().decode(await subtle.decrypt(params,key,ciphertext)));
+assert.deepEqual(Object.keys(files).sort(),readdirSync(source).sort());
+for(const [name,value] of Object.entries(files))assert.deepEqual(b(value),readFileSync(join(source,name)),name);
+await assert.rejects(subtle.decrypt(params,await derive('incorrect'),ciphertext));
+const damaged=Buffer.from(ciphertext);damaged[10]^=1;
+await assert.rejects(subtle.decrypt(params,key,damaged));
+const iv=webcrypto.getRandomValues(new Uint8Array(12)), editParams={name:'AES-GCM',iv,additionalData:enc.encode('bobbyroots/edits/v1')};
+const sample='private edit sample', encrypted=await subtle.encrypt(editParams,key,enc.encode(sample));
+assert.equal(new TextDecoder().decode(await subtle.decrypt(editParams,key,encrypted)),sample);
+assert.ok(!Buffer.from(encrypted).includes(sample));
+for(const name of readdirSync('dist'))assert.ok(!readFileSync(join('dist',name)).includes(pw),'credential leakage');
+console.log('PASS: browser-compatible Web Crypto decrypts every original byte; wrong password and tampering rejected; encrypted edits round trip; passphrase absent from deployment.');

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const allowed=['.nojekyll','CNAME','archive.json','index.html','login.css','robots.txt','unlock.js'];
+assert.deepEqual(readdirSync('dist').sort(),allowed.sort());
+const p=JSON.parse(readFileSync('dist/archive.json','utf8'));
+assert.equal(p.version,1);assert.equal(p.kdf,'PBKDF2-SHA256');assert.equal(p.iterations,600000);
+assert.equal(Buffer.from(p.salt,'base64').length,32);assert.equal(Buffer.from(p.iv,'base64').length,12);assert.ok(Buffer.from(p.ciphertext,'base64').length>16);
+execFileSync(process.execPath,['--check','dist/unlock.js']);
+assert.equal(readFileSync('dist/CNAME','utf8').trim(),'bobbyroots.robholdings.com');
+console.log('Encrypted-only deployment allowlist and syntax passed.');

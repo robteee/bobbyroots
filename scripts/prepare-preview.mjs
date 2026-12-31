@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const dir='dist/preview/v4/';
+const loader=dir+'unlock.js';
+const old=readFileSync(loader,'utf8');
+assert.ok(old.includes("const saveSlot='bobbyroots-encrypted-edits-v1'"));
+const next=old.replace("const saveSlot='bobbyroots-encrypted-edits-v1'","const saveSlot='bobbyroots-preview-v4-encrypted-edits-v1'");
+assert.notEqual(old,next);
+writeFileSync(loader,next);
+const index=dir+'index.html';
+const html=readFileSync(index,'utf8');
+const marker='<p class="eyebrow">PRIVATE FAMILY ARCHIVE</p>';
+assert.ok(html.includes(marker));
+writeFileSync(index,html.replace(marker,'<p class="eyebrow">V4 PREVIEW · PRIVATE FAMILY ARCHIVE</p><p>Preview only. Test edits are stored separately and will not change your live family tree.</p>'));
+execFileSync(process.execPath,['--check',loader]);
+console.log('Preview isolated from production edits.');

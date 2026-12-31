@@ -33,6 +33,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Build the review snapshot separately; do not replace production files.
+      - uses: actions/checkout@v4
+        with:
+          ref: 3bdd8f20acc4466b3f17d14cee9f2d48e2addc5b
+          path: _preview-v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build
+        working-directory: _preview-v4
+      - name: Stage password-protected v4 preview
+        run: |
+          mkdir -p dist/preview/v4
+          cp -a _preview-v4/dist/. dist/preview/v4/
+          rm -f dist/preview/v4/CNAME
+          cmp dist/archive.json dist/preview/v4/archive.json
+          node scripts/prepare-preview.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

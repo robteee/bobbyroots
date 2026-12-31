@@ -22,3 +22,10 @@ Open http://localhost:4173 and test credentials, all sections, mobile navigation
 3. GoDaddy DNS for robholdings.com: CNAME, name bobbyroots, value robteee.github.io, TTL default. Do not touch other records.
 4. After testing, Settings > Secrets and variables > Actions > Variables: PUBLISH_FAMILY_ARCHIVE=true. Run the included workflow. Enforce HTTPS when the certificate is ready.
 5. Verify signed-out access sees only login, direct raw assets return 404, correct login opens the archive, and incorrect credentials cannot decrypt. Keep the old site live until verified; if the old site is publicly accessible, restrict or retire it after migration.
+
+## v4 family tree and relationship editing
+- Fan and Pedigree retain their ancestor layouts, with viewport-sized pan margins on every side. Drag the diagram or blank canvas; Fit chart recenters it.
+- Family mode displays connected relatives with parent/child and partner edges and inferred relationship labels. Its depth selector is measured in relationship steps, not direct generations. Select a profile and choose View family to refocus.
+- Profiles expose Add or edit relationships: link an existing person or create a new one, choose a parent/child, sibling (shared parent), or partner connection, and unlink direct connections without deleting profiles. A full sibling requires both shared parents; a cousin/aunt/uncle is derived from those links. Conflicting occupied parent positions and ancestry cycles are rejected.
+- Edits remain encrypted on the current browser. Export and Restore JSON backup are still the mechanism for moving changes between devices; there is no shared database or automatic synchronization. No family data or password is added to the public tree extension.
+- `npm run build` runs syntax, publish allowlist and synthetic relationship tests. Before merging, manually verify real-password unlock, mobile touch/desktop drag, fit/zoom, tree mode selection, edit/reload, and export/restore in an isolated preview. Keep the existing archive ciphertext unchanged.

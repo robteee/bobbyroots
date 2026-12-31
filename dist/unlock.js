@@ -55,6 +55,12 @@
         }
         const script=document.createElement('script');script.textContent=code;document.body.append(script);
       }
+      // The generic tree extension contains no family records and runs only after unlock.
+      const extension=await fetch('tree-v4.js',{cache:'no-store'});
+      if(!extension.ok)throw Error('tree extension unavailable');
+      const extensionScript=document.createElement('script');
+      extensionScript.textContent=await extension.text();
+      document.body.append(extensionScript);
       window.BR_PRIVATE.saved=null;
       window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
     }catch{alert('The archive could not be opened. Reloading the login.');location.reload();}

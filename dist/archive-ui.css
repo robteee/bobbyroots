@@ -1,0 +1,99 @@
+/* Incremental product UI adoption for the inspected v4 extension only.
+   The encrypted app's original layout, CSS variables and other pages are left intact. */
+:root:has(body.br-archive) {
+  --product-accent: var(--bobby-roots);
+  /* The legacy archive/fan and pedigree charts use a light reading surface. */
+  color-scheme: light;
+}
+body.br-archive .br-actions,
+body.br-archive .br-relationship-form,
+body.br-archive .br-family-legend,
+body.br-archive .segment,
+body.br-archive #archiveLock {
+  font-family: var(--product-font);
+}
+body.br-archive .br-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+body.br-archive .br-actions button,
+body.br-archive .br-relationship-form button,
+body.br-archive .br-relationship-form :is(input, select),
+body.br-archive .segment button,
+body.br-archive .br-link-row button.mini,
+body.br-archive #archiveLock {
+  font: 550 14px/1.4 var(--product-font);
+  min-height: 40px;
+  max-width: 100%;
+  border: 1px solid var(--product-border);
+  border-radius: var(--product-radius);
+  padding: 8px 12px;
+  color: var(--product-text);
+  background: var(--product-raised);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+body.br-archive .br-actions button,
+body.br-archive .br-relationship-form button,
+body.br-archive .segment button,
+body.br-archive .br-link-row button.mini,
+body.br-archive #archiveLock { cursor: pointer; }
+body.br-archive .br-actions button.primary,
+body.br-archive .br-relationship-form button.primary {
+  color: var(--product-accent-text);
+  background: var(--product-accent);
+  border-color: var(--product-accent);
+  font-weight: 650;
+}
+body.br-archive .br-actions button:not(.primary):hover,
+body.br-archive .segment button:not(.selected):hover,
+body.br-archive #archiveLock:hover { background: var(--product-hover); border-color: var(--product-muted); }
+body.br-archive .br-actions button.primary:hover,
+body.br-archive .br-relationship-form button.primary:hover { background: color-mix(in srgb, var(--product-accent), white 15%); }
+body.br-archive .segment { display: flex; flex-wrap: wrap; gap: 4px; }
+body.br-archive .segment button.selected {
+  color: var(--product-accent);
+  background: var(--product-accent-soft);
+  border-color: var(--product-accent);
+  font-weight: 650;
+}
+body.br-archive .br-link-row button.mini { color: var(--product-danger); background: #2a191e; border-color: #784146; }
+body.br-archive .br-link-row button.mini:hover { background: #402129; border-color: var(--product-danger); }
+body.br-archive .br-relationship-form :is(input, select) { font-size: 16px; color-scheme: dark; background: var(--product-bg); }
+body.br-archive .br-relationship-form .form-field { margin-bottom: 12px; }
+body.br-archive .br-relationship-form label { display: block; margin-bottom: 4px; font-weight: 600; }
+body.br-archive :is(.br-actions button, .br-relationship-form button, .br-relationship-form input, .br-relationship-form select, .segment button, .br-link-row button, #archiveLock, #chartScroll):focus-visible {
+  outline: 2px solid #087b53; outline-offset: 3px;
+}
+body.br-archive #archiveLock { display: block; width: 100%; margin-top: 12px; }
+body.br-archive .visual-shell:has(.br-family-node) {
+  background: var(--product-bg);
+  border: 1px solid var(--product-border);
+  border-radius: var(--product-panel-radius);
+}
+body.br-archive .br-family-node rect {
+  fill: var(--product-surface);
+  stroke: var(--product-border);
+  stroke-width: 1.5px;
+  transition: fill 150ms ease, stroke 150ms ease;
+}
+body.br-archive .br-family-node[data-br-root] rect {
+  fill: var(--product-accent-soft);
+  stroke: var(--product-accent);
+  stroke-width: 2.5px;
+}
+body.br-archive .br-family-node:hover rect,
+body.br-archive .br-family-node:focus-visible rect {
+  stroke: var(--product-accent);
+  stroke-width: 3px;
+}
+body.br-archive .br-family-node text { font-family: var(--product-font); fill: var(--product-text); }
+body.br-archive .br-family-node text:last-child { fill: var(--product-muted); }
+body.br-archive .br-family-node[data-br-root] text:last-child { fill: var(--product-accent); }
+body.br-archive .br-family-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 8px 0; color: inherit; }
+body.br-archive .br-family-legend span { display: inline-flex; align-items: center; gap: 8px; }
+body.br-archive .br-legend-line { display: inline-block; width: 20px; border-top: 2px solid #687581; }
+body.br-archive .br-legend-partner { border-top-style: dashed; border-color: #b88c54; }
+body.br-archive .br-legend-focus { width: 16px; height: 12px; border: 2px solid #087b53; border-radius: 4px; }
+@media (max-width: 850px) {
+  body.br-archive :is(.br-actions button, .br-relationship-form button, .br-link-row button, .segment button, #archiveLock) { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.br-archive :is(.br-actions button, .br-relationship-form button, .br-relationship-form input, .br-relationship-form select, .segment button, .br-link-row button, #archiveLock, .br-family-node rect) { transition: none !important; animation: none !important; }
+}

@@ -9,8 +9,8 @@
   const saveSlot='bobbyroots-encrypted-edits-v1';
   form.addEventListener('submit',async e=>{
     e.preventDefault();
-    if(!window.isSecureContext || !crypto.subtle){msg.textContent='HTTPS is required to unlock the archive.';return;}
-    const btn=form.querySelector('.unlock');btn.disabled=true;msg.textContent='Unlocking…';
+    if(!window.isSecureContext || !crypto.subtle){msg.dataset.state='error';msg.textContent='HTTPS is required to unlock the archive.';return;}
+    const btn=form.querySelector('.unlock');btn.disabled=true;form.setAttribute('aria-busy','true');msg.dataset.state='busy';msg.textContent='Unlocking…';
     let key, files, saved=null;
     try{
       if(document.getElementById('username').value.trim().toLowerCase()!=='family')throw Error('login');
@@ -22,7 +22,7 @@
       const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(p.iv),additionalData:enc.encode('bobbyroots/archive/v1')},key,bytes(p.ciphertext));
       files=JSON.parse(dec.decode(raw));
       pw.value='';
-    }catch{msg.textContent='Unable to unlock. Check your login and try again.';pw.value='';btn.disabled=false;pw.focus();return;}
+    }catch{msg.dataset.state='error';msg.textContent='Unable to unlock. Check your login and try again.';pw.value='';btn.disabled=false;form.removeAttribute('aria-busy');pw.focus();return;}
     try{
       const cached=localStorage.getItem(saveSlot);
       if(cached){const s=JSON.parse(cached);saved=dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(s.iv),additionalData:enc.encode('bobbyroots/edits/v1')},key,bytes(s.data)));}
@@ -40,7 +40,13 @@
       const names=[...doc.querySelectorAll('script[src]')].map(s=>s.getAttribute('src'));
       doc.querySelectorAll('script,link[rel=stylesheet]').forEach(n=>n.remove());
       const css=document.createElement('style');css.textContent=read('style.css')+'\n#archiveLock{margin-top:12px;width:100%;background:#3c594b;color:white;border:1px solid #718b79;border-radius:6px;padding:9px}';
+      // Pin local shared styles before the document is replaced; never load a remote asset.
+      const brandStyles=['tokens.css','product-ui.css','archive-ui.css'].map(path=>{
+        const link=document.createElement('link');link.rel='stylesheet';link.href=new URL(path,location.href).href;return link;
+      });
       document.head.replaceChildren(...Array.from(doc.head.childNodes).map(n=>document.importNode(n,true)),css);
+      document.body.classList.remove('product-app','br-login');
+      document.body.classList.add('br-archive');
       document.body.replaceChildren(...Array.from(doc.body.childNodes).map(n=>document.importNode(n,true)));
       const lock=document.createElement('button');lock.id='archiveLock';lock.textContent='Lock archive';lock.onclick=()=>window.BR_PRIVATE.lock();document.querySelector('.sidebar-bottom').append(lock);
       for(const name of names){
@@ -61,6 +67,7 @@
       const extensionScript=document.createElement('script');
       extensionScript.textContent=await extension.text();
       document.body.append(extensionScript);
+      document.head.append(...brandStyles);
       window.BR_PRIVATE.saved=null;
       window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
     }catch{alert('The archive could not be opened. Reloading the login.');location.reload();}

@@ -1,0 +1,105 @@
+/* RobHoldings product UI v0.1 — local copy of robholdings-brand/templates/product-ui.css
+   Load tokens.css first. Each product sets --product-accent to its approved accent. */
+:root {
+  color-scheme: dark;
+  --product-accent: var(--rh-accent);
+  --product-bg: var(--rh-bg);
+  --product-surface: var(--rh-surface);
+  --product-raised: #1a1e24;
+  --product-hover: #22272e;
+  --product-text: var(--rh-text);
+  --product-muted: var(--rh-muted);
+  --product-border: var(--rh-border);
+  --product-line: #272c33;
+  --product-accent-soft: color-mix(in srgb, var(--product-accent) 11%, var(--product-surface));
+  --product-accent-text: #0b0d10;
+  --product-success: #76d6a3;
+  --product-warning: #f4c478;
+  --product-danger: #ff9291;
+  --product-radius: 8px;
+  --product-panel-radius: 12px;
+  --product-space: 4px;
+  --product-font: Inter, "Segoe UI", Arial, sans-serif;
+  --product-max-width: 1600px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body.product-app {
+  min-height: 100vh; margin: 0; display: flex; flex-direction: column;
+  background: var(--product-bg); color: var(--product-text);
+  font: 14px/1.5 var(--product-font); -webkit-font-smoothing: antialiased;
+}
+.product-app main { width: 100%; max-width: var(--product-max-width); margin: 0 auto; padding: 0 32px 32px; flex: 1; min-width: 0; }
+.product-app [hidden] { display: none !important; }
+.product-app h1, .product-app h2, .product-app h3 { margin: 0; color: var(--product-text); font-weight: 650; line-height: 1.25; }
+.product-app h1 { font-size: 24px; letter-spacing: -.03em; }
+.product-app h2 { font-size: 22px; letter-spacing: -.02em; }
+.product-app h3 { font-size: 16px; }
+.product-app p { color: var(--product-muted); margin: 8px 0; }
+.product-app a { color: var(--product-accent); text-underline-offset: 3px; }
+.product-app :is(button, input, select, textarea) { font: inherit; color: var(--product-text); }
+.product-app :is(button, input:not([type="checkbox"]):not([type="range"]), select, textarea) {
+  min-height: 40px; padding: 8px 12px; border: 1px solid var(--product-border);
+  border-radius: var(--product-radius); background: var(--product-bg); max-width: 100%;
+}
+.product-app :is(input, textarea)::placeholder { color: var(--product-muted); }
+.product-app textarea { resize: vertical; width: 100%; }
+.product-app :is(input[type="checkbox"], input[type="range"]) { accent-color: var(--product-accent); }
+.product-app button {
+  cursor: pointer; font-weight: 550; background: var(--product-raised);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.product-app button:not(:disabled):hover { background: var(--product-hover); border-color: var(--product-muted); }
+.product-app button:disabled { opacity: .45; cursor: not-allowed; }
+.product-app button.primary {
+  background: var(--product-accent); color: var(--product-accent-text); border-color: var(--product-accent); font-weight: 650;
+}
+.product-app button.primary:not(:disabled):hover { background: color-mix(in srgb, var(--product-accent), white 15%); border-color: var(--product-accent); }
+.product-app button.danger, .product-app button.remove { color: var(--product-danger); border-color: #784146; background: #2a191e; }
+.product-app button.danger:not(:disabled):hover, .product-app button.remove:not(:disabled):hover { background: #402129; border-color: var(--product-danger); }
+.product-app :is(button, input, select, textarea, a, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--product-accent); outline-offset: 3px;
+}
+.product-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 0 20px;
+}
+.product-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.product-brand img { width: 52px; height: 52px; flex: none; }
+.product-brand h1 { font-weight: 700; }
+.product-brand h1 span { color: var(--product-accent); }
+.product-brand p { margin: 3px 0 0; font-size: 12px; }
+.product-header-meta { display: grid; justify-items: end; gap: 4px; text-align: right; font-size: 12px; color: var(--product-muted); }
+.product-header-meta strong { color: var(--product-text); font-weight: 550; }
+.product-nav {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 6px;
+  padding: 8px 0; background: var(--product-bg); border-bottom: 1px solid var(--product-line);
+  overflow-x: auto; scrollbar-width: thin;
+}
+.product-nav button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  flex: 0 0 auto; white-space: nowrap; min-height: 40px; border-color: transparent;
+  background: transparent; color: var(--product-muted);
+}
+.product-nav button.active, .product-nav button[aria-current="page"] {
+  background: var(--product-accent-soft); border-color: var(--product-accent); color: var(--product-accent); font-weight: 650;
+}
+.product-nav button.nav-back { border-color: var(--product-border); margin-right: 8px; }
+.product-nav .nav-icon { width: 16px; height: 16px; flex: none; display: inline-block; background: currentColor; mask: var(--nav-icon) center/contain no-repeat; }
+.product-panel { background: var(--product-surface); border: 1px solid var(--product-line); border-radius: var(--product-panel-radius); padding: 24px; margin: 20px 0; min-width: 0; }
+.product-section-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.product-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.product-empty { border: 1px dashed var(--product-border); border-radius: var(--product-radius); padding: 32px 16px; text-align: center; color: var(--product-muted); }
+.product-empty strong { display: block; color: var(--product-text); font-size: 16px; margin-bottom: 4px; }
+.product-app .rh-footer { --rh-footer-border: var(--product-line); --rh-footer-muted: var(--product-muted); --rh-footer-accent: var(--product-accent); }
+@media (max-width: 760px) {
+  .product-app main { padding: 0 16px 24px; }
+  .product-header { padding: 16px 0; gap: 12px; }
+  .product-header-meta { font-size: 11px; max-width: 120px; }
+  .product-brand img { width: 44px; height: 44px; }
+  .product-brand h1 { font-size: 22px; }
+  .product-panel { padding: 16px; margin: 16px 0; }
+  .product-nav { margin: 0 -16px; padding: 8px 16px; }
+  .product-nav button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-app *, .product-app *::before, .product-app *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

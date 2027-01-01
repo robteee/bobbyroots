@@ -81,14 +81,14 @@
     const {pos,W,H}=familyGraph(root,gen);let lines='',nodes='';const paired=new Set();
     for(const [id,c] of pos){
       for(const pid of parentIds(person(id))){const p=pos.get(pid);if(!p)continue;const a=p.x+90,b=c.x+90,ay=p.y+66,by=c.y;
-        lines+=`<path d="M ${a} ${ay} V ${(ay+by)/2} H ${b} V ${by}" fill="none" stroke="#9aa99d" stroke-width="2"/>`;
+        lines+=`<path d="M ${a} ${ay} V ${(ay+by)/2} H ${b} V ${by}" fill="none" stroke="#687581" stroke-width="2"/>`;
       }
       for(const pid of partnerIds(id)){const p=pos.get(pid),k=[id,pid].sort().join('|');if(!p||paired.has(k))continue;paired.add(k);
-        lines+=`<path d="M ${c.x+90} ${c.y+72} V ${c.y+82} H ${p.x+90} V ${p.y+72}" fill="none" stroke="#b49976" stroke-width="2" stroke-dasharray="5 3"/>`;
+        lines+=`<path d="M ${c.x+90} ${c.y+72} V ${c.y+82} H ${p.x+90} V ${p.y+72}" fill="none" stroke="#b88c54" stroke-width="2" stroke-dasharray="5 3"/>`;
       }
       const p=person(id),label=linesFor(p),first=label[0]||'',second=label[1]||'';
       const clip=s=>s.length>25?s.slice(0,24)+'…':s;
-      nodes+=`<g class="tree-node br-family-node" role="button" tabindex="0" data-select="${esc(id)}" aria-label="${esc(p.name)}"><title>${esc(p.name)}</title><rect x="${c.x}" y="${c.y}" width="180" height="66" rx="8" fill="${color(p)}" stroke="${id===root?'#355b47':'#a9b7a7'}" stroke-width="${id===root?3:1}"/><text x="${c.x+90}" y="${c.y+20}" text-anchor="middle" font-size="13" font-weight="700" fill="#263d32">${esc(clip(first))}</text><text x="${c.x+90}" y="${c.y+36}" text-anchor="middle" font-size="13" font-weight="600" fill="#263d32">${esc(clip(second))}</text><text x="${c.x+90}" y="${c.y+52}" text-anchor="middle" font-size="11" fill="#526454">${esc(clip(relationTo(root,id)))}</text></g>`;
+      nodes+=`<g class="tree-node br-family-node" role="button" tabindex="0" data-select="${esc(id)}" ${id===root?'data-br-root':''} aria-label="${esc(p.name)}"><title>${esc(p.name)}</title><rect x="${c.x}" y="${c.y}" width="180" height="66" rx="8" fill="${color(p)}" stroke="${id===root?'#355b47':'#a9b7a7'}" stroke-width="${id===root?3:1}"/><text x="${c.x+90}" y="${c.y+20}" text-anchor="middle" font-size="13" font-weight="700" fill="#263d32">${esc(clip(first))}</text><text x="${c.x+90}" y="${c.y+36}" text-anchor="middle" font-size="13" font-weight="600" fill="#263d32">${esc(clip(second))}</text><text x="${c.x+90}" y="${c.y+52}" text-anchor="middle" font-size="11" fill="#526454">${esc(clip(relationTo(root,id)))}</text></g>`;
     }
     return `<svg viewBox="0 0 ${W} ${H}" aria-label="Extended family tree">${lines+nodes}</svg>`;
   }
@@ -107,7 +107,7 @@
       fragment.querySelector('.dashboard .panel-header h3').textContent='Extended family';
       fragment.querySelector('.dashboard .panel-header .desc').textContent='Parents, siblings, partners, children and cousins through shared relatives';
       const caption=fragment.querySelector('.chart-caption');
-      const legend=document.createElement('div');legend.className='br-family-legend';legend.textContent='Solid: parent / child · Dashed: partner · outlined: focus person';
+      const legend=document.createElement('div');legend.className='br-family-legend';legend.innerHTML='<span><i class="br-legend-line" aria-hidden="true"></i>Parent / child</span><span><i class="br-legend-line br-legend-partner" aria-hidden="true"></i>Partner</span><span><i class="br-legend-focus" aria-hidden="true"></i>Focus person</span>';
       caption.before(legend);
       const select=fragment.querySelector('#generations');[...select.options].forEach(o=>o.textContent=o.value+' relationship steps');
     }

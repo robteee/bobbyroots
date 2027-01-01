@@ -1,1 +1,55 @@
-:root{font:16px system-ui,sans-serif;color:#26392f;background:#20372e}*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;--rh-footer-muted:#c4d2c4;--rh-footer-border:#526b5b;--rh-footer-accent:#f6f5ef;--rh-footer-background:#20372e}.login{flex:1;min-height:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 30% 5%,#3e5949,#20372e 70%)}.panel{background:#f6f5ef;max-width:440px;width:100%;padding:42px 36px 25px;border-radius:18px;box-shadow:0 20px 65px #0d211c80;text-align:center}.panel svg{color:#35634d}h1{font:46px Georgia,serif;letter-spacing:-2px;margin:8px 0}.eyebrow{font-size:10px;letter-spacing:2.5px;font-weight:700;margin:0 0 22px;color:#667367}p{line-height:1.55;color:#667367}form{text-align:left;margin-top:25px}label{display:block;font-size:13px;font-weight:650;margin:14px 0 6px}input,button{font:inherit}input{width:100%;padding:12px;border:1px solid #c6cfc3;background:#fffefa;border-radius:8px;min-width:0;color:#26392f}input:focus,button:focus-visible{outline:3px solid #a5c5a9;outline-offset:2px}.password-row{display:flex;gap:8px}.password-row button{border:1px solid #c6cfc3;background:#fffefa;border-radius:8px;padding:0 12px;color:#35634d;cursor:pointer}.unlock{margin-top:22px;border:0;border-radius:8px;background:#35634d;color:white;padding:13px;width:100%;font-weight:650;cursor:pointer}.unlock:disabled{opacity:.6;cursor:wait}#message{font-size:13px;color:#8b392d;min-height:20px;margin:9px 0 0}.foot{font-size:12px;border-top:1px solid #dedfd4;padding-top:18px;margin-bottom:0}@media(max-width:480px){.panel{padding:30px 22px}}
+/* BobbyRoots login — shared RobHoldings product primitives, archive-specific layout. */
+:root { --product-accent: var(--bobby-roots); }
+body.br-login { min-height: 100dvh; }
+.product-app.br-login main.login {
+  display: grid;
+  place-items: center;
+  padding: 32px 24px;
+  max-width: none;
+}
+.br-login .panel {
+  width: min(100%, 448px);
+  margin: 0;
+  padding: 32px;
+  border-color: var(--product-border);
+}
+.br-login .login-brand {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--product-line);
+}
+.br-login .login-brand h1 { font-size: 26px; }
+.br-login .login-brand .eyebrow { font-size: 13px; }
+.br-login .login-intro { margin: 24px 0; }
+.br-login .login-intro p { font-size: 14px; line-height: 1.6; margin-bottom: 0; }
+.br-login form { display: grid; gap: 16px; }
+.br-login .login-field { display: grid; gap: 8px; min-width: 0; }
+.br-login label { font-weight: 600; font-size: 13px; }
+body.product-app.br-login .login-field input { min-width: 0; width: 100%; min-height: 44px; font-size: 16px; }
+.br-login .password-row { display: flex; align-items: stretch; gap: 8px; }
+.br-login .password-row input { flex: 1; }
+body.product-app.br-login .password-row button { min-width: 68px; min-height: 44px; }
+/* Match the shared control selector's specificity; preserve canonical CSS unchanged. */
+.product-app.br-login button.unlock.primary {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  background: var(--product-accent);
+  color: var(--product-accent-text);
+  border-color: var(--product-accent);
+  font-weight: 650;
+}
+.product-app.br-login button.unlock.primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--product-accent), white 15%);
+}
+.br-login .unlock:disabled { cursor: wait; }
+.br-login #message { margin: -8px 0 0; min-height: 20px; font-size: 13px; color: var(--product-muted); }
+.br-login #message[data-state="error"] { color: var(--product-danger); }
+.br-login .login-security { display: flex; align-items: flex-start; gap: 12px; border-top: 1px solid var(--product-line); padding-top: 20px; }
+.br-login .login-security svg { flex: none; color: var(--product-accent); margin-top: 2px; }
+.br-login .login-security strong { font-weight: 600; font-size: 13px; }
+.br-login .login-security p { font-size: 12px; line-height: 1.5; margin: 4px 0 0; }
+@media (max-width: 480px) {
+  .product-app.br-login main.login { padding: 20px 16px; }
+  .br-login .panel { padding: 24px; }
+  .br-login .login-intro { margin: 20px 0; }
+}

@@ -1,0 +1,25 @@
+name: BobbyRoots synthetic UI review
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - name: Render and exercise offline preview
+        run: |
+          export BROWSER_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          node scripts/test-ui-browser.mjs ui-review-screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bobbyroots-ui-review
+          path: ui-review-screenshots/
+          if-no-files-found: ignore

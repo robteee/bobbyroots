@@ -1,0 +1,18 @@
+:root {
+  --rh-bg: #0b0d10;
+  --rh-surface: #12151a;
+  --rh-text: #f4f5f7;
+  --rh-muted: #a1a8b2;
+  --rh-accent: #22c5db;
+  --rh-border: #343c44;
+  --bobby-games: #2196f3;
+  --bobby-beats: #b96af2;
+  --bobby-rips: #00d6e9;
+  --bobby-roots: #1ee59a;
+  --bobby-volt: #b2f32e;
+  --bobby-kitchen: #ffaa28;
+  --bobby-gbp: #ff6059;
+  --bobby-tv: #ef56cf;
+  --homelab: #17d9c9;
+  --rh-font: Inter, Arial, sans-serif;
+}

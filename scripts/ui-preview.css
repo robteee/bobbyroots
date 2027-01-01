@@ -1,0 +1,46 @@
+/* Preview adapter only: this shell does not reproduce the encrypted application's layout. */
+body.demo { margin: 0; background: #0b0d10; color: #f4f5f7; font: 14px/1.5 var(--product-font); min-height: 100vh; color-scheme: dark; }
+.demo .demo-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px 24px; border-bottom: 1px solid #343c44; background: #12151a; }
+.demo .demo-banner strong { font-size: 24px; letter-spacing: -.03em; }
+.demo .demo-banner strong span { color: var(--bobby-roots); }
+.demo .demo-banner > span { color: #a1a8b2; }
+.demo #archiveLock { width: auto !important; margin: 0 !important; }
+.demo #demo-workspace { padding: 24px; max-width: 1600px; margin: auto; }
+.demo .dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 320px); gap: 16px; align-items: start; }
+.demo .tree-panel, .demo .profile, .demo dialog { background: #12151a; border: 1px solid #343c44; border-radius: 12px; padding: 20px; min-width: 0; }
+.demo .panel-header { display:flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.demo h2, .demo h3 { margin: 0; }
+.demo h3 { font-size: 18px; }
+.demo p { color: #a1a8b2; margin: 8px 0; }
+.demo .desc { max-width: 55ch; }
+.demo button, .demo select { background: #1a1e24; border: 1px solid #343c44; border-radius: 8px; color: #f4f5f7; padding: 8px 12px; min-height: 40px; font: inherit; cursor: pointer; }
+.demo button:focus-visible, .demo select:focus-visible { outline: 2px solid var(--bobby-roots); outline-offset: 2px; }
+.demo .tree-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.demo .visual-shell { width: 100%; overflow: auto; touch-action: none; cursor: grab; }
+.demo .visual-shell.is-panning { cursor: grabbing; }
+.demo .profile-kicker { font-size: 12px; font-weight: 600; }
+.demo .profile .br-actions { display: grid; }
+.demo .profile h2 { font-size: 22px; }
+.demo .detail-section { margin-top: 16px; border-top: 1px solid #343c44; padding-top: 16px; }
+.demo .link-row { width: 100%; text-align: left; background: #1a1e24; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.demo .link-row small { color: #a1a8b2; }
+.demo .br-link-row .link-row { margin: 0; }
+.demo .br-link-row { border-bottom-color: #343c44; }
+.demo dialog { color: #f4f5f7; width: min(92vw, 540px); max-height: 90dvh; overflow: auto; }
+.demo dialog::backdrop { background: #000a; }
+.demo #demo-close { float: right; }
+.demo .br-form-error { color: #ff9291; }
+.demo #demo-status { padding: 0 24px; }
+.demo .br-family-legend .br-legend-focus { border-color: var(--bobby-roots); }
+@media (max-width: 850px) { .demo .dashboard { grid-template-columns: minmax(0,1fr); } .demo #demo-workspace { padding: 12px; } .demo .tree-panel, .demo .profile { padding: 16px; } }
+/* The first paint is a complete static chart. Normal JS replaces it with the panning canvas. */
+.demo .static-chart { min-width: 500px; width: min(100%, 800px); margin: 0 auto; }
+.demo .static-chart svg { display: block; width: 100%; height: auto; }
+.demo .visual-shell:has(.static-chart) { touch-action: auto; }
+.demo #signin-preview { padding: 24px; width: min(92vw, 496px); }
+.demo #signin-preview .panel { width: 100%; margin: 12px 0 0; padding: 24px; }
+.demo #signin-preview #signin-close { display: block; margin-left: auto; }
+.demo #signin-preview input, .demo #signin-preview #show { min-height: 44px; }
+.demo #signin-preview .login-brand p { margin: 3px 0 0; }
+.demo #signin-preview .login-intro p { margin-bottom: 0; }
+.demo #signin-preview #message { margin: -8px 0 0; }

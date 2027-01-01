@@ -24,11 +24,23 @@ body.br-login { min-height: 100dvh; }
 .br-login form { display: grid; gap: 16px; }
 .br-login .login-field { display: grid; gap: 8px; min-width: 0; }
 .br-login label { font-weight: 600; font-size: 13px; }
-.br-login input { min-width: 0; width: 100%; min-height: 44px; font-size: 16px; }
+body.product-app.br-login .login-field input { min-width: 0; width: 100%; min-height: 44px; font-size: 16px; }
 .br-login .password-row { display: flex; align-items: stretch; gap: 8px; }
 .br-login .password-row input { flex: 1; }
-.br-login .password-row button { min-width: 68px; min-height: 44px; }
-.br-login .unlock { width: 100%; min-height: 44px; margin-top: 4px; }
+body.product-app.br-login .password-row button { min-width: 68px; min-height: 44px; }
+/* Match the shared control selector's specificity; preserve canonical CSS unchanged. */
+.product-app.br-login button.unlock.primary {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  background: var(--product-accent);
+  color: var(--product-accent-text);
+  border-color: var(--product-accent);
+  font-weight: 650;
+}
+.product-app.br-login button.unlock.primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--product-accent), white 15%);
+}
 .br-login .unlock:disabled { cursor: wait; }
 .br-login #message { margin: -8px 0 0; min-height: 20px; font-size: 13px; color: var(--product-muted); }
 .br-login #message[data-state="error"] { color: var(--product-danger); }

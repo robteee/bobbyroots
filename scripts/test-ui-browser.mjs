@@ -27,6 +27,10 @@ try{
     try{
       check(document.documentElement.scrollWidth<=window.innerWidth+1,'login overflow');
       const toggle=document.getElementById('show'),password=document.getElementById('password');
+      const action=document.querySelector('.unlock'),cta=getComputedStyle(action);
+      check(cta.backgroundColor==='rgb(30, 229, 154)','primary button must have green fill');
+      check(cta.color==='rgb(11, 13, 16)','primary button text contrast');
+      check(action.getBoundingClientRect().height>=44,'primary button tap target');
       toggle.click();check(password.type==='text','show password');toggle.click();check(password.type==='password','hide password');
       document.querySelector('.unlock').click();
       check(!!document.querySelector('.br-family-node[data-br-root]'),'family chart rendered');

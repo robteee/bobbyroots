@@ -33,3 +33,14 @@ body.demo { margin: 0; background: #0b0d10; color: #f4f5f7; font: 14px/1.5 var(-
 .demo #demo-status { padding: 0 24px; }
 .demo .br-family-legend .br-legend-focus { border-color: var(--bobby-roots); }
 @media (max-width: 850px) { .demo .dashboard { grid-template-columns: minmax(0,1fr); } .demo #demo-workspace { padding: 12px; } .demo .tree-panel, .demo .profile { padding: 16px; } }
+/* The first paint is a complete static chart. Normal JS replaces it with the panning canvas. */
+.demo .static-chart { min-width: 500px; width: min(100%, 800px); margin: 0 auto; }
+.demo .static-chart svg { display: block; width: 100%; height: auto; }
+.demo .visual-shell:has(.static-chart) { touch-action: auto; }
+.demo #signin-preview { padding: 24px; width: min(92vw, 496px); }
+.demo #signin-preview .panel { width: 100%; margin: 12px 0 0; padding: 24px; }
+.demo #signin-preview #signin-close { display: block; margin-left: auto; }
+.demo #signin-preview input, .demo #signin-preview #show { min-height: 44px; }
+.demo #signin-preview .login-brand p { margin: 3px 0 0; }
+.demo #signin-preview .login-intro p { margin-bottom: 0; }
+.demo #signin-preview #message { margin: -8px 0 0; }

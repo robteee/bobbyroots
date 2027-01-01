@@ -43,6 +43,11 @@ try{
   execFileSync(process.execPath,['scripts/build-ui-preview.mjs',path]);
   const h=read(path),cipher=JSON.parse(read('dist/archive.json')).ciphertext;
   assert.match(h,/fictional records only/);assert.match(h,/Morgan Ellis/);
+  const staticMarkup=h.slice(0,h.indexOf('<script>'));
+  assert.match(staticMarkup,/class="br-archive demo"/);
+  assert.match(staticMarkup,/data-br-root/);
+  assert.match(staticMarkup,/Extended family/);
+  assert(!h.includes('document.createElement("script")'));
   assert(!h.includes(cipher));assert(!h.includes('src="unlock.js"'));assert(!h.includes('href="product-ui.css"'));
   for(const match of h.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(match[1]);
 }finally{rmSync(tmp,{recursive:true,force:true})}

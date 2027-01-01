@@ -25,7 +25,10 @@ try{
   window.addEventListener('load',()=>{
     const check=(x,message)=>{if(!x)throw Error(message)};
     try{
-      check(document.documentElement.scrollWidth<=window.innerWidth+1,'login overflow');
+      check(document.documentElement.scrollWidth<=window.innerWidth+1,'workspace overflow at start');
+      check(!!document.querySelector('.br-family-node[data-br-root]'),'direct workspace opened');
+      document.getElementById('archiveLock').click();
+      check(document.getElementById('signin-preview').open,'sign-in design dialog');
       const toggle=document.getElementById('show'),password=document.getElementById('password');
       const action=document.querySelector('.unlock'),cta=getComputedStyle(action);
       check(cta.backgroundColor==='rgb(30, 229, 154)','primary button must have green fill');
@@ -53,13 +56,13 @@ try{
   });
   </script>`;
   writeFileSync(smoke,base.replace('</body>',script+'</body>'));
-  const workspace=join(tmp,'workspace.html');
-  writeFileSync(workspace,base.replace('</body>','<script>window.addEventListener("load",()=>document.querySelector(".unlock").click())</script></body>'));
+  const login=join(tmp,'login.html');
+  writeFileSync(login,base.replace('</body>','<script>window.addEventListener("load",()=>document.getElementById("archiveLock").click())</script></body>'));
   for(const [name,dims] of [['desktop','1440,900'],['mobile','390,844']]){
     const dom=run(smoke,dims,['--dump-dom','--force-prefers-reduced-motion']);
     assert.match(dom,/<body[^>]+data-smoke="pass"/,name+' smoke: '+(dom.match(/data-reason="[^"]+"/)||['unknown'])[0]);
-    run(preview,dims,['--screenshot='+join(output,name+'-login.png')]);
-    run(workspace,dims,['--screenshot='+join(output,name+'-family.png')]);
+    run(login,dims,['--screenshot='+join(output,name+'-login.png')]);
+    run(preview,dims,['--screenshot='+join(output,name+'-family.png')]);
     console.log('PASS '+name+': login, family render, keyboard selection, fit, relationship dialog, no page overflow');
   }
 }finally{rmSync(tmp,{recursive:true,force:true})}
